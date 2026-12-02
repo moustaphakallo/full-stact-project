@@ -1,76 +1,70 @@
-import dns from "node:dns";
-import dotenv from "dotenv";
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
 
-import app from "./app.js";
-import { closeDatabase, connectDatabase } from "./config/database.js";
+import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import orderRoutes from "./routes/order.routes.js";
+import walletRoutes from "./routes/wallet.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
 
-// Configuration DNS
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+const app = express();
 
-// Charger le fichier .env situé dans server/
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+app.use(helmet());
 
-dotenv.config({
-  path: resolve(__dirname, "../.env"),
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "https://full-stact-project-fvbx.vercel.app",
+    ],
+    credentials: true,
+  }),
+);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(morgan("dev"));
+
+// Test API
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "API is running",
+  });
 });
 
-if (!process.env.JWT_SECRET?.trim()) {
-  throw new Error("JWT_SECRET manquant dans server/.env");
-}
+// Routes API
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/users", userRoutes);
 
-const PORT = process.env.PORT || 5000;
-let httpServer;
-let stopping = false;
+// IMPORTANT : produits
+app.use("/api/v1/products", productRoutes);
 
-async function stopServer() {
-  if (stopping) {
-    return;
-  }
-  stopping = true;
+app.use("/api/v1/orders", orderRoutes);
+app.use("/api/v1/wallet", walletRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
-  if (httpServer) {
-    await new Promise((resolveClose, rejectClose) => {
-      httpServer.close((error) => {
-        if (error) {
-          rejectClose(error);
-          return;
-        }
-        resolveClose();
-      });
-    });
-  }
-
-  await closeDatabase();
-}
-
-const startServer = async () => {
-  try {
-    await connectDatabase();
-
-    httpServer = app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error("Erreur de démarrage :", error.message);
-    try {
-      await closeDatabase();
-    } catch (closeError) {
-      console.error("Erreur de fermeture :", closeError.message);
-    }
-    process.exitCode = 1;
-  }
-};
-
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => {
-    stopServer().catch((error) => {
-      console.error("Erreur d'arrêt :", error.message);
-      process.exitCode = 1;
-    });
+// Route inconnue
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
   });
-}
+});
 
-startServer();
+// Gestion erreurs
+app.use((error, req, res, next) => {
+  console.error("API Error:", error);
+
+  res.status(error.status || 500).json({
+    success: false,
+    message: error.message || "Internal server error",
+  });
+});
+
+export default app;

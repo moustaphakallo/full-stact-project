@@ -68,6 +68,8 @@ Products use the `imageUrl` field. Set it to an absolute, publicly accessible `h
 
 Vercel can use the repository root or `pocketshop/client` as its project root. Set this server-side environment variable in Vercel for Production and any Preview environments that should use the backend:
 
+The root and client package manifests pin Vercel builds and functions to the supported Node.js `24.x` runtime. Redeploy after changing these files so the deprecated function is rebuilt.
+
 ```text
 POCKETSHOP_API_URL=https://<render-service>.onrender.com
 ```
