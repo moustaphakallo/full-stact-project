@@ -60,6 +60,10 @@ Run `npm run seed` against the production MongoDB database once before accepting
 
 The API health endpoint is `/api/health`.
 
+### Product images
+
+Products use the `imageUrl` field. Set it to an absolute, publicly accessible `https://` image URL. A local filename such as `image.png`, a relative path, or a URL that requires a login will not be available to Vercel visitors. This project displays externally hosted images; it does not upload image files to Vercel or Render.
+
 ### Vercel
 
 Vercel can use the repository root or `pocketshop/client` as its project root. Set this server-side environment variable in Vercel for Production and any Preview environments that should use the backend:
@@ -74,3 +78,4 @@ Verify the deployment by opening `/api/health` on both domains:
 
 - The Render API should return `{"status":"ok"}`.
 - The Vercel domain should return the same response through its API proxy.
+- If Render returns 404, verify the service deploys this repository with root directory `pocketshop/server`, build command `npm ci`, and start command `npm start`. The backend must be redeployed before the Vercel proxy can return products.

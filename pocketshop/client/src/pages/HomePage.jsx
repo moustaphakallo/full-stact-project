@@ -11,9 +11,7 @@ import { useCart } from "../context/CartContext";
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
   const [cartMessage, setCartMessage] = useState("");
   const { addToCart } = useCart();
@@ -43,7 +41,6 @@ export default function HomePage() {
     <div>
       <section className="hero">
         <h1>Bienvenue sur PocketShop</h1>
-
         <p>Achetez vos produits et payez avec votre portefeuille.</p>
       </section>
 
@@ -63,11 +60,13 @@ export default function HomePage() {
         <div className="product-grid">
           {products.map((product) => (
             <ProductCard
-              key={product._id}
+              key={product._id ?? product.id}
               product={product}
               onAdd={(selectedProduct) => {
                 addToCart(selectedProduct);
-                setCartMessage(`${selectedProduct.name} a été ajouté au panier.`);
+                setCartMessage(
+                  `${selectedProduct.name} a été ajouté au panier.`,
+                );
               }}
             />
           ))}

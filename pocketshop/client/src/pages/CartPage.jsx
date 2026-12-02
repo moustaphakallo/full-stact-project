@@ -10,7 +10,7 @@ import { useAuth } from "../context/AuthContext";
 import { createOrder, payOrder } from "../api/orderApi";
 
 import { formatMoney } from "../utils/formatMoney";
-import ProductImage from "../components/ProductImage";
+import CartItem from "../components/CartItem";
 
 export default function CartPage() {
   const { cart, total, updateQuantity, removeFromCart, clearCart } = useCart();
@@ -75,32 +75,12 @@ export default function CartPage() {
 
       <div>
         {cart.map((item) => (
-          <div className="cart-item" key={item.product}>
-            <ProductImage
-              src={item.imageUrl}
-              alt={item.name}
-              className="cart-item-image"
-            />
-
-            <div>
-              <h3>{item.name}</h3>
-
-              <p>{formatMoney(item.price)}</p>
-
-              <input
-                type="number"
-                min="1"
-                value={item.quantity}
-                onChange={(e) =>
-                  updateQuantity(item.product, Number(e.target.value))
-                }
-              />
-
-              <button onClick={() => removeFromCart(item.product)}>
-                Supprimer
-              </button>
-            </div>
-          </div>
+          <CartItem
+            key={item.product?._id ?? item.product?.id ?? item.product ?? item._id}
+            item={item}
+            onQuantityChange={updateQuantity}
+            onRemove={removeFromCart}
+          />
         ))}
       </div>
 

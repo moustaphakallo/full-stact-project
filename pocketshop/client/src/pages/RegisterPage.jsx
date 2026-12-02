@@ -92,7 +92,7 @@ export default function RegisterPage() {
               name="phone"
               value={form.phone}
               onChange={change}
-              placeholder="08012345678"
+              placeholder="+224661615859"
             />
 
             <Input

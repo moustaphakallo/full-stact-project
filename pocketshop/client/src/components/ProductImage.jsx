@@ -1,12 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { getProductWhatsAppUrl } from "../utils/whatsapp";
 
+function getImageUrl(src) {
+  if (typeof src !== "string" || !src.trim()) {
+    return "";
+  }
+
+  try {
+    const url = new URL(src.trim());
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.toString()
+      : "";
+  } catch {
+    return "";
+  }
+}
+
 export default function ProductImage({ src, alt, className = "" }) {
-  const apiOrigin = new URL(
-    import.meta.env.VITE_API_URL || window.location.origin,
-    window.location.origin,
-  ).origin;
-  const imageUrl = src ? new URL(src, `${apiOrigin}/`).toString() : "";
+  const imageUrl = getImageUrl(src);
   const [unavailable, setUnavailable] = useState(!imageUrl);
   const whatsappUrl = getProductWhatsAppUrl(alt);
 

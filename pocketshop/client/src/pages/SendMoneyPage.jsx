@@ -85,7 +85,7 @@ export default function SendMoneyPage() {
               name="recipient"
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
-              placeholder="08012345678 ou moussa"
+              placeholder="+224661615859 ou moussa"
             />
 
             <Input

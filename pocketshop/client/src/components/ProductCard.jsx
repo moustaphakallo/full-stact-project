@@ -10,13 +10,17 @@ export default function ProductCard({ product, onAdd }) {
     <article className="product-card card">
       <ProductImage
         src={product.imageUrl ?? product.image}
-        alt={product.name}
+        alt={product.name || "Produit"}
         className="product-card-image"
       />
       <div className="product-card-content">
-        <Link to={`/products/${id}`}><h3>{product.name}</h3></Link>
+        <Link to={`/products/${id}`}>
+          <h3>{product.name}</h3>
+        </Link>
         <p>{formatMoney(product.price)}</p>
-        <small>{product.stock > 0 ? `${product.stock} en stock` : "Indisponible"}</small>
+        <small>
+          {product.stock > 0 ? `${product.stock} en stock` : "Indisponible"}
+        </small>
         <button
           type="button"
           className="btn"
