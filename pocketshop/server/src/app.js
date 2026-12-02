@@ -21,11 +21,15 @@ app.use(helmet({
 }));
 app.use(cors({
   origin(origin, callback) {
+    const configuredOrigins = (process.env.CLIENT_URL || "")
+      .split(",")
+      .map((value) => value.trim().replace(/\/+$/, ""))
+      .filter(Boolean);
     const allowedOrigins = [
-      process.env.CLIENT_URL,
+      ...configuredOrigins,
       "http://localhost:5173",
       "http://127.0.0.1:5173",
-    ].filter(Boolean);
+    ];
 
     callback(null, !origin || allowedOrigins.includes(origin));
   },

@@ -54,7 +54,7 @@ Deploy the repository using [render.yaml](../render.yaml). In the Render dashboa
 - `MONGODB_URI`: the Atlas connection string
 - `SHOP_USERNAME`: the username created by the seed script
 - `SHOP_PHONE`: the phone number created for the shop admin
-- `CLIENT_URL`: the production Vercel URL, for example `https://pocketshop.vercel.app`
+- `CLIENT_URL`: comma-separated frontend origins when using direct browser-to-API requests, for example `https://pocketshop.vercel.app,https://shop.example.com`
 
 Run `npm run seed` against the production MongoDB database once before accepting payments. Configure the shop username and admin credentials securely in the server environment before running it.
 
@@ -62,10 +62,15 @@ The API health endpoint is `/api/health`.
 
 ### Vercel
 
-Create a Vercel project with `client` as the root directory. Set:
+Vercel can use the repository root or `pocketshop/client` as its project root. Set this server-side environment variable in Vercel for Production and any Preview environments that should use the backend:
 
 ```text
-VITE_API_URL=https://<render-service>.onrender.com/api/v1
+POCKETSHOP_API_URL=https://<render-service>.onrender.com
 ```
 
-Redeploy the frontend after changing this environment variable.
+The Vercel API function forwards `/api/v1/...` requests to this backend, so the browser uses the same Vercel domain and does not need a public `VITE_API_URL`. Leave `VITE_API_URL` unset or set it to `/api/v1`. Redeploy after changing environment variables.
+
+Verify the deployment by opening `/api/health` on both domains:
+
+- The Render API should return `{"status":"ok"}`.
+- The Vercel domain should return the same response through its API proxy.
