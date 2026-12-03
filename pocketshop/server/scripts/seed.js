@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 
 import { connectDatabase } from "../src/config/database.js";
 import User from "../src/models/User.models.js";
-import Product from "../src/models/Product.models.js";
+import Product from "../src/models/Product.js";
 import sampleProducts from "../src/config/sampleProducts.js";
 
 const seed = async () => {

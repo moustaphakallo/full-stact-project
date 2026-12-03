@@ -62,7 +62,7 @@ The API health endpoint is `/api/health`.
 
 ### Product images
 
-Products use the `imageUrl` field. Set it to an absolute, publicly accessible `https://` image URL. A local filename such as `image.png`, a relative path, or a URL that requires a login will not be available to Vercel visitors. This project displays externally hosted images; it does not upload image files to Vercel or Render.
+Products use `imageUrl` as the preferred image field and also accept the legacy `image` field. Set either to an absolute, publicly accessible `https://` image URL. A local filename such as `image.png`, a relative path, or a URL that requires a login will not be available to Vercel visitors. This project displays externally hosted images; it does not upload image files to Vercel or Render.
 
 ### Vercel
 

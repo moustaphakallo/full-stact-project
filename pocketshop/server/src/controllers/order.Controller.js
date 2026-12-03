@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import Order from "../models/Order.models.js";
-import Product from "../models/Product.models.js";
+import Product from "../models/Product.js";
 import User from "../models/User.models.js";
 import Transaction from "../models/Transaction.models.js";
 import AppError from "../utils/AppError.js";
@@ -34,7 +34,7 @@ export const createOrder = async (req, res) => {
       name: product.name,
       price: product.price,
       quantity,
-      imageUrl: product.imageUrl,
+      imageUrl: product.imageUrl || product.image,
     });
   }
 

@@ -10,9 +10,9 @@ export default function CartItem({ item, onQuantityChange, onRemove }) {
     nestedProduct?._id ?? nestedProduct?.id ?? item.product ?? item._id;
   const name = item.name ?? nestedProduct?.name ?? "Produit";
   const imageUrl =
-    item.imageUrl ??
-    item.image ??
-    nestedProduct?.imageUrl ??
+    item.imageUrl ||
+    item.image ||
+    nestedProduct?.imageUrl ||
     nestedProduct?.image;
   const price = item.price ?? nestedProduct?.price;
 

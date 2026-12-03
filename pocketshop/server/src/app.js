@@ -1,12 +1,13 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import walletRoutes from "./routes/wallet.Routes.js";
-import orderRoutes from "./routes/order.Routes.js";
-import authRoutes from "./routes/auth.Routes.js";
-import userRoutes from "./routes/user.Routes.js";
-import productRoutes from "./routes/product.Routes.js";
-import adminRoutes from "./routes/admin.Routes.js";
+import morgan from "morgan";
+import walletRoutes from "./routes/wallet.routes.js";
+import orderRoutes from "./routes/order.routes.js";
+import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
@@ -28,7 +29,9 @@ app.use(cors({
     const allowedOrigins = [
       ...configuredOrigins,
       "http://localhost:5173",
+      "http://localhost:3000",
       "http://127.0.0.1:5173",
+      "https://full-stact-project-fvbx.vercel.app",
     ];
 
     callback(null, !origin || allowedOrigins.includes(origin));
@@ -36,6 +39,8 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(morgan("dev"));
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
@@ -46,10 +51,16 @@ app.use("/api/v1/admin", adminRoutes);
 
 app.route(["/api/v1/health", "/api/v1/healthCheck", "/api/health"])
   .get((_req, res) => {
-    res.json({ status: "ok" });
+    res.status(200).json({
+      success: true,
+      message: "API is running",
+    });
   })
   .post((_req, res) => {
-    res.json({ status: "ok" });
+    res.status(200).json({
+      success: true,
+      message: "API is running",
+    });
   });
 app.use(notFound);
 app.use(errorHandler);

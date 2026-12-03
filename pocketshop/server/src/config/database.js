@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Product from "../models/Product.models.js";
+import Product from "../models/Product.js";
 import sampleProducts from "./sampleProducts.js";
 
 let seedHasRun = false;

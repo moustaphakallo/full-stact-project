@@ -7,6 +7,8 @@ const productSchema = new mongoose.Schema(
     price: { type: Number, required: true, min: 0 },
     stock: { type: Number, required: true, default: 0, min: 0 },
     imageUrl: { type: String, default: "" },
+    image: { type: String, default: "" },
+    category: { type: String, default: "General" },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true },

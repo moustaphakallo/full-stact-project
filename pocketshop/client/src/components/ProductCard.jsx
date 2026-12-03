@@ -9,7 +9,7 @@ export default function ProductCard({ product, onAdd }) {
   return (
     <article className="product-card card">
       <ProductImage
-        src={product.imageUrl ?? product.image}
+        src={product.imageUrl || product.image}
         alt={product.name || "Produit"}
         className="product-card-image"
       />
