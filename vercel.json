@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm --prefix pocketshop/client ci",
+  "installCommand": "npm ci --prefix pocketshop/server && npm ci --prefix pocketshop/client",
   "buildCommand": "npm --prefix pocketshop/client run build",
   "outputDirectory": "pocketshop/client/dist",
   "rewrites": [

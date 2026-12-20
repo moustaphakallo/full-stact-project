@@ -1,4 +1,6 @@
-module.exports = async function proxyApi(request, response) {
-  const { default: proxy } = await import("../pocketshop/client/api/proxy.mjs");
-  return proxy(request, response);
+module.exports = async function vercelApi(request, response) {
+  const { default: handler } = await import(
+    "../pocketshop/server/src/vercelHandler.js"
+  );
+  return handler(request, response);
 };

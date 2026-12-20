@@ -66,18 +66,18 @@ Products use `imageUrl` as the preferred image field and also accept the legacy 
 
 ### Vercel
 
-Vercel can use the repository root, `pocketshop`, or `pocketshop/client` as its project root. The `pocketshop` directory includes its own Vercel configuration and API proxy for deployments that use it as the project root. Set this server-side environment variable in Vercel for Production and any Preview environments that should use the backend:
+Set the Vercel project root directory to `pocketshop` (recommended). The repository root and `pocketshop/client` also include a matching API function and build configuration. If using `pocketshop/client`, enable **Include files outside the root directory in the Build Step** so the function can import the server code.
 
-The root, `pocketshop`, and client package manifests pin Vercel builds and functions to the supported Node.js `24.x` runtime. Redeploy after changing these files so the deprecated function is rebuilt.
+The Vercel function runs the Express API directly and connects to MongoDB Atlas; it does not depend on a separate Render service. Configure these variables in Vercel for Production and any Preview environments:
 
 ```text
-POCKETSHOP_API_URL=https://<render-service>.onrender.com
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster-host>/pocketshop?retryWrites=true&w=majority
+JWT_SECRET=<a-long-random-secret>
 ```
 
-The Vercel API function forwards `/api/v1/...` requests to this backend, so the browser uses the same Vercel domain and does not need a public `VITE_API_URL`. Leave `VITE_API_URL` unset or set it to `/api/v1`. Redeploy after changing environment variables.
+Keep these values private. In MongoDB Atlas, allow network access for the Vercel deployment. Leave `VITE_API_URL` unset or set it to `/api/v1` so the browser uses the same Vercel domain. Redeploy after setting the variables.
 
-Verify the deployment by opening `/api/health` on both domains. Both should return the API JSON response, not the frontend HTML:
+Verify the deployment by opening `/api/health` on the Vercel domain. It should return the API JSON response, not the frontend HTML:
 
-- The Render API should return `{"success":true,"message":"API is running"}`.
-- The Vercel domain should return the same response through its API proxy.
-- If Render returns 404, verify the service deploys this repository with root directory `pocketshop/server`, build command `npm ci`, and start command `npm start`. The backend must be redeployed before the Vercel proxy can return products.
+- The Vercel API should return `{"success":true,"message":"API is running"}`.
+- `/api/v1/products` should return the product list.

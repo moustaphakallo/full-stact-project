@@ -1,4 +1,4 @@
-module.exports = async function proxyApi(request, response) {
-  const { default: proxy } = await import("../client/api/proxy.mjs");
-  return proxy(request, response);
+module.exports = async function vercelApi(request, response) {
+  const { default: handler } = await import("../server/src/vercelHandler.js");
+  return handler(request, response);
 };

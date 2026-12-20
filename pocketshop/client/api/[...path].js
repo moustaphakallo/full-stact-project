@@ -1,1 +1,1 @@
-export { default } from "./proxy.mjs";
+export { default } from "../../server/src/vercelHandler.js";
