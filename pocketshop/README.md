@@ -75,9 +75,9 @@ MONGODB_URI=mongodb+srv://<user>:<password>@<cluster-host>/pocketshop?retryWrite
 JWT_SECRET=<a-long-random-secret>
 ```
 
-Keep these values private. In MongoDB Atlas, allow network access for the Vercel deployment. Leave `VITE_API_URL` unset or set it to `/api/v1` so the browser uses the same Vercel domain. Redeploy after setting the variables.
+Keep these values private. In MongoDB Atlas, allow network access for the Vercel deployment. Leave `VITE_API_URL` unset or set it to `/api/v1` so the browser uses the same Vercel domain. Redeploy after setting the variables. Vercel rewrites all `/api/*` requests to the shared function so nested Express routes are handled correctly.
 
-Verify the deployment by opening `/api/health` on the Vercel domain. It should return the API JSON response, not the frontend HTML:
+Verify the deployment by opening `/api/health` and `/api/v1/products` on the Vercel domain. Without `MONGODB_URI`, the API returns HTTP 503 with a configuration message; after configuring the database, health should return HTTP 200 and products should return the product list:
 
 - The Vercel API should return `{"success":true,"message":"API is running"}`.
 - `/api/v1/products` should return the product list.
